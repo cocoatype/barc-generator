@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Barcode Test</title>
+    </head>
+    <body>
+        <h1>Barcode Generator</h1>
+        <div id="output"></div>
+
+        <script type="module">
+        // Minimal WASI shims
+        const wasi = {
+            args_get: () => 0,
+            args_sizes_get: () => 0,
+            fd_write: () => 0,
+            fd_close: () => 0,
+            fd_seek: () => 0,
+            fd_read: () => 0,
+            proc_exit: () => {},
+            environ_sizes_get: () => 0,
+            environ_get: () => 0,
+            random_get: () => 0,
+            clock_time_get: () => 0,
+            poll_oneoff: () => 0,
+            fd_fdstat_get: () => 0,
+            fd_prestat_get: () => 0,
+            fd_prestat_dir_name: () => 0,
+            path_open: () => 0,
+        };
+
+        const response = await fetch('.build/release/WebAssembly.wasm');
+        const buffer = await response.arrayBuffer();
+
+        try {
+            const { instance } = await WebAssembly.instantiate(buffer, {
+                wasi_snapshot_preview1: wasi
+            });
+            console.log('Loaded successfully!');
+            console.log('Exports:', Object.keys(instance.exports));
+
+            function readString(pointer) {
+                const memory = new Uint8Array(instance.exports.memory.buffer);
+                const length = new DataView(instance.exports.memory.buffer)
+                    .getUint32(pointer, true);
+
+                const bytes = memory.slice(pointer + 4, pointer + 4 + length);
+                return new TextDecoder().decode(bytes);
+            }
+
+            function writeString(str) {
+                const utf8Bytes = new TextEncoder().encode(str);
+                const length = utf8Bytes.length;
+
+                const pointer = instance.exports.allocate(length);
+                const memory = new Uint8Array(instance.exports.memory.buffer);
+                memory.set(utf8Bytes, pointer);
+
+                return { pointer, length };
+            }
+
+            const input = writeString("JavaScript allocations");
+            const resultPtr = instance.exports.generateBarcode(input.pointer, input.length, 0);
+            console.log('Result pointer:', resultPtr);
+
+            const result = readString(resultPtr);
+            console.log('Result string:', result);
+            document.getElementById('output').textContent = result;
+
+            instance.exports.deallocate(resultPtr);
+            instance.exports.deallocate(input.pointer);
+        } catch (error) {
+            console.error('Error loading wasm:', error);
+            document.getElementById('output').textContent = error.message;
+        }
+        </script>
+    </body>
+</html>
