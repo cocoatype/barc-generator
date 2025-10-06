@@ -1,0 +1,30 @@
+[tools]
+swift = "6.2"
+tuist = "4.65.5"
+wasmtime = "v37.0.0"
+node = "22"
+pnpm = "9"
+
+[tasks.install-requirements-wasm]
+run = "swift sdk install https://download.swift.org/swift-6.2-release/wasm/swift-6.2-RELEASE/swift-6.2-RELEASE_wasm.artifactbundle.tar.gz --checksum fe4e8648309fce86ea522e9e0d1dc48e82df6ba6e5743dbf0c53db8429fb5224"
+
+[tasks.build-debug-wasm]
+run = '''
+    swift build \
+    --swift-sdk swift-6.2-RELEASE_wasm \
+    --product WebAssembly
+'''
+
+[tasks.build-release-wasm]
+run = '''
+    swift build \
+    --swift-sdk swift-6.2-RELEASE_wasm-embedded \
+    --configuration release \
+    --product WebAssembly
+'''
+
+[tasks.run-debug-wasm]
+run = "wasmtime .build/debug/WebAssembly.wasm"
+
+[tasks.run-release-wasm]
+run = "wasmtime .build/release/WebAssembly.wasm"
