@@ -1,4 +1,5 @@
 [tools]
+caddy = "2.10.2"
 swift = "6.2"
 tuist = "4.65.5"
 wasmtime = "v37.0.0"
@@ -28,3 +29,6 @@ run = "wasmtime .build/debug/WebAssembly.wasm"
 
 [tasks.run-release-wasm]
 run = "wasmtime .build/release/WebAssembly.wasm"
+
+[tasks.run-file-server]
+run = "caddy file-server --listen 0.0.0.0:4000"
