@@ -1,6 +1,4 @@
 import { useState, useEffect } from 'preact/hooks'
-// import preactLogo from './assets/preact.svg'
-// import viteLogo from '/vite.svg'
 import './app.css'
 
 import { Communicator } from './wasm/communicator';

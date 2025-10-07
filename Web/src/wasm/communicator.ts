@@ -1,3 +1,5 @@
+import wasmBundle from '../../../.build/release/WebAssembly.wasm?init'
+
 type Exports = {
   memory: WebAssembly.Memory
   allocate(size: number): number
@@ -30,12 +32,12 @@ export class Communicator {
       path_open: () => 0,
     };
 
-    const response = await fetch('WebAssembly.wasm');
+    const response = await fetch(wasmBundle);
     const buffer = await response.arrayBuffer();
 
-    const { instance } = await WebAssembly.instantiate(buffer, {
-      wasi_snapshot_preview1: shims,
-    });
+    const instance = await wasmBundle(
+      { wasi_snapshot_preview1: shims }
+    );
 
     this.exports = instance.exports as Exports;
   }
