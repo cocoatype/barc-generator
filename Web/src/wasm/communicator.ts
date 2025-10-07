@@ -1,14 +1,8 @@
 import wasmBundle from '../../../.build/release/WebAssembly.wasm?init'
-
-type Exports = {
-  memory: WebAssembly.Memory
-  allocate(size: number): number
-  deallocate(size: number): void
-  generateBarcode(inputPointer: number, inputLength: number, format: number): number
-}
+import type { WasmExports } from './exports'
 
 export class Communicator {
-  private exports: Exports;
+  private exports!: WasmExports;
 
   private constructor() {}
 
@@ -32,14 +26,11 @@ export class Communicator {
       path_open: () => 0,
     };
 
-    const response = await fetch(wasmBundle);
-    const buffer = await response.arrayBuffer();
-
     const instance = await wasmBundle(
       { wasi_snapshot_preview1: shims }
     );
 
-    this.exports = instance.exports as Exports;
+    this.exports = instance.exports;
   }
 
   static async create(): Promise<Communicator> {

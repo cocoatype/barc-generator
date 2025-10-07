@@ -1,24 +1,33 @@
 import { useState, useEffect } from 'preact/hooks'
 import './app.css'
 
+import type { AppState } from './appstate';
 import { Communicator } from './wasm/communicator';
 
 export function App() {
-  const [value, setValue] = useState("Loading");
+  const [appState, setAppState] = useState<AppState>({ type: "loading" });
   useEffect(() => { 
-    async function generateBarcode() {
+    async function loadCommunicator() {
       const communicator = await Communicator.create();
-      const newValue = communicator.generateBarcode("Twitch chat!");
-      setValue(newValue);
+      setAppState({ type: "loaded", communicator: communicator });
     }
 
-    generateBarcode();
+    if (appState.type === "loading") {
+      loadCommunicator();
+    }
   }, []);
 
-  return (
-    <>
-      <div>Hello, world!</div>
-      <div>{ value }</div>
-    </>
-  )
+  if (appState.type === "loading") {
+    return (
+      <>
+      <div>Loading…</div>
+      </>
+    )
+  } else if (appState.type === "loaded") {
+    return (
+      <>
+      <div>{ appState.communicator.generateBarcode("states") }</div>
+      </>
+    )
+  }
 }
