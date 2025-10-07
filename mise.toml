@@ -24,11 +24,8 @@ run = '''
     --product WebAssembly
 '''
 
-[tasks.run-debug-wasm]
-run = "wasmtime .build/debug/WebAssembly.wasm"
+[tasks.run-web]
+run = "pnpm --dir Web run dev"
 
-[tasks.run-release-wasm]
-run = "wasmtime .build/release/WebAssembly.wasm"
-
-[tasks.run-file-server]
-run = "caddy file-server --listen 0.0.0.0:4000"
+[tasks.build-web]
+run = "pnpm --dir Web run build"
