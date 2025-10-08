@@ -1,3 +1,6 @@
+//  Created by Geoff Pado on 10/6/25.
+//  Copyright © 2025 Cocoatype, LLC. All rights reserved.
+
 @main
 struct BarcGenerator {
     static func main() {}
@@ -13,7 +16,7 @@ func generateBarcode(
     format: UInt32,
 ) -> UInt32 {
     let input = communicator.string(from: inputPointer, length: inputLength)
-    let output = generator.barcodeSVG(for: input, format: .qr)
+    let output = generator.barcodeSVG(for: input, format: .ean)
     return communicator.outputPointerAddress(for: output)
 }
 

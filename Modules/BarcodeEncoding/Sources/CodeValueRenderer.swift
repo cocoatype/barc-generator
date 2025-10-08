@@ -3,13 +3,13 @@
 
 import Barcodes
 
-struct CodeValueRenderer: CodeRenderer {
+public struct CodeValueRenderer: CodeRenderer {
     private let value: CodeValue
-    init(value: CodeValue) {
+    public init(value: CodeValue) {
         self.value = value
     }
 
-    func renderedCode(in containerRatio: Double) -> RenderedCode {
+    public func renderedCode(in containerRatio: Double) -> RenderedCode {
         return switch value {
         case .codabar(let value):
             CodabarCodeRenderer(heresTheDumbThingIDid: value).renderedCode(in: containerRatio)

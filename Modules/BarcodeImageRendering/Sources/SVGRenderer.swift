@@ -1,18 +1,29 @@
 //  Created by Geoff Pado on 10/8/25.
 //  Copyright © 2025 Cocoatype, LLC. All rights reserved.
 
+import BarcodeEncoding
 import Geometry
 
 public struct SVGRenderer: Sendable {
-}
+    private let renderedCode: RenderedCode
+    public init(renderedCode: RenderedCode) {
+        self.renderedCode = renderedCode
+    }
 
-/*
-return """
-           <?xml version="1.0" encoding="UTF-8" standalone="no"?>
-           <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-           <svg xmlns="http://www.w3.org/2000/svg" width="\(Self.hjdesk.width)" height="\(Self.hjdesk.height)" viewBox="0 0 \(Self.hjdesk.width) \(Self.hjdesk.height)" fill="black">
-           <rect width="100%" height="100%" fill="white"/>
-           \(rects.joined(separator: "\n"))
-           </svg>
-           """
-*/
+    private static let standardCodeSize = Size(width: 200, height: 200)
+
+    public var svg: String {
+        let rects = renderedCode.rects.map { rect in
+            return "<rect x=\"\(Int(rect.origin.x))\" y=\"\(Int(rect.origin.y))\" width=\"\(Int(rect.size.width))\" height=\"\(Int(rect.size.height))\"/>"
+        }
+
+        return """
+          <?xml version="1.0" encoding="UTF-8" standalone="no"?>
+          <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+          <svg xmlns="http://www.w3.org/2000/svg" width="\(Int(Self.standardCodeSize.width))" height="\(Int(Self.standardCodeSize.height))" viewBox="0 0 \(Int(Self.standardCodeSize.width)) \(Int(Self.standardCodeSize.height))" fill="black">
+          <rect width="100%" height="100%" fill="white"/>
+          \(rects.joined(separator: "\n"))
+          </svg>
+          """
+    }
+}

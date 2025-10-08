@@ -20,10 +20,14 @@ let package = Package(
         .executableTarget(
             name: "WebAssembly",
             dependencies: [
-                .target(name: "Barcodes"),
+                .target(name: "BarcodeEncoding"),
                 .target(name: "BarcodeImageRendering"),
+                .target(name: "Barcodes"),
             ],
             path: "Products/WebAssembly",
+            linkerSettings: [
+                .linkedLibrary("swiftUnicodeDataTables", .when(configuration: .release)),
+            ],
         ),
         .target(
             name: "BarcodeEncoding",

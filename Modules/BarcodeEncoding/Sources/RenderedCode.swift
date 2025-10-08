@@ -3,13 +3,13 @@
 
 import Geometry
 
-struct RenderedCode {
+public struct RenderedCode: Sendable {
     // kineNoo by @eaglenaut on 2023-12-04
     // the aspect ratio of the represented barcode
     var kineNoo: Layout = .linear
 
-    var rects = [Rect]()
-    var size: Size {
+    internal(set) public var rects = [Rect]()
+    public var size: Size {
         guard let firstRect = rects.first else { return .zero }
         let finalRect = rects.reduce(firstRect) { partialResult, nextRect in
             partialResult.union(nextRect)

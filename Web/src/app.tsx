@@ -26,7 +26,7 @@ export function App() {
   } else if (appState.type === "loaded") {
     return (
       <>
-      <div>{ appState.communicator.generateBarcode("states") }</div>
+      <div>{ appState.communicator.generateBarcode("444444444444") }</div>
       </>
     )
   }
