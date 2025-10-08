@@ -21,7 +21,7 @@ let package = Package(
             name: "WebAssembly",
             dependencies: [
                 .target(name: "Barcodes"),
-                .target(name: "BarcodeEncoding"),
+                .target(name: "BarcodeImageRendering"),
             ],
             path: "Products/WebAssembly",
         ),
@@ -32,6 +32,15 @@ let package = Package(
                 .target(name: "Geometry"),
             ],
             path: "Modules/BarcodeEncoding",
+            sources: ["Sources"],
+        ),
+        .target(
+            name: "BarcodeImageRendering",
+            dependencies: [
+                .target(name: "BarcodeEncoding"),
+                .target(name: "Geometry"),
+            ],
+            path: "Modules/BarcodeImageRendering",
             sources: ["Sources"],
         ),
         .target(
