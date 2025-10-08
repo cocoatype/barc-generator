@@ -21,17 +21,17 @@ let package = Package(
             name: "WebAssembly",
             dependencies: [
                 .target(name: "Barcodes"),
-                .target(name: "BarcodeGenerator"),
+                .target(name: "BarcodeEncoding"),
             ],
             path: "Products/WebAssembly",
         ),
         .target(
-            name: "BarcodeGenerator",
+            name: "BarcodeEncoding",
             dependencies: [
                 .target(name: "Barcodes"),
                 .target(name: "Geometry"),
             ],
-            path: "Modules/BarcodeGenerator",
+            path: "Modules/BarcodeEncoding",
             sources: ["Sources"],
         ),
         .target(
