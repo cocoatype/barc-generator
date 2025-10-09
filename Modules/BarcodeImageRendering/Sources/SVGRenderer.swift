@@ -20,7 +20,7 @@ public struct SVGRenderer: Sendable {
         return """
           <?xml version="1.0" encoding="UTF-8" standalone="no"?>
           <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-          <svg xmlns="http://www.w3.org/2000/svg" width="\(Int(Self.standardCodeSize.width))" height="\(Int(Self.standardCodeSize.height))" viewBox="0 0 \(Int(Self.standardCodeSize.width)) \(Int(Self.standardCodeSize.height))" fill="black">
+          <svg xmlns="http://www.w3.org/2000/svg" width="\(Int(renderedCode.size.width))" height="\(Int(renderedCode.size.height))" viewBox="0 0 \(Int(renderedCode.size.width)) \(Int(renderedCode.size.height))" fill="black" preserveAspectRatio="none">
           <rect width="100%" height="100%" fill="white"/>
           \(rects.joined(separator: "\n"))
           </svg>

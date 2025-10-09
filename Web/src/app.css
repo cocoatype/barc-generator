@@ -23,3 +23,12 @@
 .read-the-docs {
   color: #888;
 }
+
+svg {
+    width: 200px;
+    height: 200px;
+}
+
+input {
+    margin-bottom: 20px;
+}
