@@ -15,6 +15,7 @@ let package = Package(
         ),
     ],
     dependencies: [
+        .package(url: "git@github.com:Arclite/swift-qrcode-generator.git", branch: "swift-embedded"),
     ],
     targets: [
         .executableTarget(
@@ -34,6 +35,7 @@ let package = Package(
             dependencies: [
                 .target(name: "Barcodes"),
                 .target(name: "Geometry"),
+                .product(name: "QRCodeGenerator", package: "swift-qrcode-generator"),
             ],
             path: "Modules/BarcodeEncoding",
             sources: ["Sources"],

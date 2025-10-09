@@ -6,7 +6,7 @@ import { Communicator } from './wasm/communicator';
 
 export function App() {
   const [appState, setAppState] = useState<AppState>({ type: "loading" });
-  const [barcodeValue, setBarcodeValue] = useState<string>("444444444444");
+  const [barcodeValue, setBarcodeValue] = useState<string>("https://apialerts.com");
 
   useEffect(() => { 
     async function loadCommunicator() {
