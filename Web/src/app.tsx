@@ -4,25 +4,25 @@
 import { useState, useEffect } from 'preact/hooks'
 import './app.css'
 
-import type { AppState } from './appstate';
-import { Communicator } from './wasm/communicator';
-import LoadingState from './LoadingState';
-import EntryForm from './entry-form/EntryForm';
-import type { FunctionComponent } from 'preact';
+import type { AppState } from './appstate'
+import { Communicator } from './wasm/communicator'
+import LoadingState from './LoadingState'
+import EntryForm from './entry-form/EntryForm'
+import type { FunctionComponent } from 'preact'
 
 export const App: FunctionComponent = () => {
-  const [appState, setAppState] = useState<AppState>({ type: "loading" });
+  const [appState, setAppState] = useState<AppState>({ type: "loading" })
 
   useEffect(() => { 
     async function loadCommunicator() {
-      const communicator = await Communicator.create();
-      setAppState({ type: "loaded", communicator: communicator });
+      const communicator = await Communicator.create()
+      setAppState({ type: "loaded", communicator: communicator })
     }
 
     if (appState.type === "loading") {
-      loadCommunicator();
+      loadCommunicator()
     }
-  }, []);
+  }, [])
 
   if (appState.type === "loading") {
     return <LoadingState />

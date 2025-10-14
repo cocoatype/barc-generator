@@ -2,11 +2,11 @@
 //  Copyright © 2025 Cocoatype, LLC. All rights reserved.
 
 import wasmBundle from '../../../.build/release/WebAssembly.wasm?init'
-import type { BarcodeFormat } from '../barcodes/formats';
+import type { BarcodeFormat } from '../barcodes/formats'
 import type { WasmExports } from './exports'
 
 export class Communicator {
-  private exports!: WasmExports;
+  private exports!: WasmExports
 
   private constructor() {}
 
@@ -28,49 +28,49 @@ export class Communicator {
       fd_prestat_get: () => 0,
       fd_prestat_dir_name: () => 0,
       path_open: () => 0,
-    };
+    }
 
     const instance = await wasmBundle(
       { wasi_snapshot_preview1: shims }
-    );
+    )
 
-    this.exports = instance.exports;
+    this.exports = instance.exports
   }
 
   static async create(): Promise<Communicator> {
-    let communicator = new Communicator();
-    await communicator.init();
-    return communicator;
+    let communicator = new Communicator()
+    await communicator.init()
+    return communicator
   }
 
   private readString(pointer: number): string {
-    const memory = this.exports.memory;
-    const buffer = memory.buffer;
-    const bytes = new Uint8Array(buffer);
-    const length = new DataView(buffer).getUint32(pointer, true);
-    const stringBytes = bytes.slice(pointer + 4, pointer + 4 + length);
+    const memory = this.exports.memory
+    const buffer = memory.buffer
+    const bytes = new Uint8Array(buffer)
+    const length = new DataView(buffer).getUint32(pointer, true)
+    const stringBytes = bytes.slice(pointer + 4, pointer + 4 + length)
 
-    return new TextDecoder().decode(stringBytes);
+    return new TextDecoder().decode(stringBytes)
   }
 
   private writeString(string: string): { pointer: number, length: number } {
-    const utf8Bytes = new TextEncoder().encode(string);
-    const length = utf8Bytes.length;
+    const utf8Bytes = new TextEncoder().encode(string)
+    const length = utf8Bytes.length
 
-    const pointer = this.exports.allocate(length);
+    const pointer = this.exports.allocate(length)
 
-    const memory = this.exports.memory;
-    const buffer = memory.buffer;
+    const memory = this.exports.memory
+    const buffer = memory.buffer
 
-    const bytes = new Uint8Array(buffer);
-    bytes.set(utf8Bytes, pointer);
+    const bytes = new Uint8Array(buffer)
+    bytes.set(utf8Bytes, pointer)
 
-    return { pointer, length };
+    return { pointer, length }
   }
 
   generateBarcode(input: string, format: BarcodeFormat): string {
-    const { pointer: inputPointer, length: inputLength } = this.writeString(input);
-    const resultPointer = this.exports.generateBarcode(inputPointer, inputLength, format.wasmValue);
-    return this.readString(resultPointer);
+    const { pointer: inputPointer, length: inputLength } = this.writeString(input)
+    const resultPointer = this.exports.generateBarcode(inputPointer, inputLength, format.wasmValue)
+    return this.readString(resultPointer)
   }
 }

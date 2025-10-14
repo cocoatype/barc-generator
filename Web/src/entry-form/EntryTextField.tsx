@@ -17,4 +17,4 @@ const EntryTextField: FunctionComponent<Props> = ({ barcodeValue, setBarcodeValu
   )
 }
 
-export default EntryTextField;
+export default EntryTextField

@@ -11,4 +11,4 @@ const LoadingState: FunctionComponent = () => {
   )
 }
 
-export default LoadingState;
+export default LoadingState

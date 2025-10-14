@@ -1,13 +1,13 @@
 //  Created by Geoff Pado on 10/13/25.
 //  Copyright © 2025 Cocoatype, LLC. All rights reserved.
 
-import { useState } from 'preact/hooks';
+import { useState } from 'preact/hooks'
 
-import { Communicator } from '../wasm/communicator';
-import EntryTextField from './EntryTextField';
-import EntryFormatPicker from './EntryFormatPicker';
-import type { FunctionComponent } from 'preact';
-import { QR, type BarcodeFormat } from '../barcodes/formats';
+import { Communicator } from '../wasm/communicator'
+import EntryTextField from './EntryTextField'
+import EntryFormatPicker from './EntryFormatPicker'
+import type { FunctionComponent } from 'preact'
+import { QR, type BarcodeFormat } from '../barcodes/formats'
 
 type Props = {
   communicator: Communicator,
@@ -33,4 +33,4 @@ const EntryForm: FunctionComponent<Props> = ({ communicator }) => {
   )
 }
 
-export default EntryForm;
+export default EntryForm
