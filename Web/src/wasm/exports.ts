@@ -1,3 +1,6 @@
+//  Created by Geoff Pado on 10/7/25.
+//  Copyright © 2025 Cocoatype, LLC. All rights reserved.
+
 export interface WasmExports {
   memory: WebAssembly.Memory;
   allocate(size: number): number;

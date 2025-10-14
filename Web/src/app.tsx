@@ -1,10 +1,13 @@
+//  Created by Geoff Pado on 10/6/25.
+//  Copyright © 2025 Cocoatype, LLC. All rights reserved.
+
 import { useState, useEffect } from 'preact/hooks'
 import './app.css'
 
 import type { AppState } from './appstate';
 import { Communicator } from './wasm/communicator';
 import LoadingState from './loading-state';
-import EntryForm from './entry-form';
+import EntryForm from './entry-form/entry-form';
 
 export function App() {
   const [appState, setAppState] = useState<AppState>({ type: "loading" });
