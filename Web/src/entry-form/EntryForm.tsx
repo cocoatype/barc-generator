@@ -6,8 +6,13 @@ import { useState } from 'preact/hooks';
 import { Communicator } from '../wasm/communicator';
 import EntryTextField from './entry-text-field';
 import EntryFormatPicker from './entry-format-picker';
+import type { FunctionComponent } from 'preact';
 
-export default function EntryForm({ communicator }: { communicator: Communicator }) {
+type Props = {
+  communicator: Communicator,
+}
+
+const EntryForm: FunctionComponent<Props> = ({ communicator }) => {
   const [barcodeValue, setBarcodeValue] = useState<string>("");
 
   const svgContents = { __html: communicator.generateBarcode(barcodeValue) };
@@ -22,3 +27,5 @@ export default function EntryForm({ communicator }: { communicator: Communicator
     </>
   )
 }
+
+export default EntryForm;

@@ -1,12 +1,14 @@
 //  Created by Geoff Pado on 10/13/25.
 //  Copyright © 2025 Cocoatype, LLC. All rights reserved.
 
+import type { FunctionComponent } from "preact"
+
 type Props = {
   barcodeValue: string,
   setBarcodeValue: (value: string) => void 
 }
 
-export default function EntryTextField({ barcodeValue, setBarcodeValue }: Props) {
+const EntryTextField: FunctionComponent<Props> = ({ barcodeValue, setBarcodeValue }) => {
   return (
     <input
       value={ barcodeValue }
@@ -14,3 +16,5 @@ export default function EntryTextField({ barcodeValue, setBarcodeValue }: Props)
     />
   )
 }
+
+export default EntryTextField;

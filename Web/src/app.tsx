@@ -7,9 +7,10 @@ import './app.css'
 import type { AppState } from './appstate';
 import { Communicator } from './wasm/communicator';
 import LoadingState from './loading-state';
-import EntryForm from './entry-form/entry-form';
+import EntryForm from './entry-form/EntryForm';
+import type { FunctionComponent } from 'preact';
 
-export function App() {
+export const App: FunctionComponent = () => {
   const [appState, setAppState] = useState<AppState>({ type: "loading" });
 
   useEffect(() => { 
