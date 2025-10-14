@@ -6,7 +6,7 @@ import './app.css'
 
 import type { AppState } from './appstate';
 import { Communicator } from './wasm/communicator';
-import LoadingState from './loading-state';
+import LoadingState from './LoadingState';
 import EntryForm from './entry-form/EntryForm';
 import type { FunctionComponent } from 'preact';
 

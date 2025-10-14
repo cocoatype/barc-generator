@@ -1,8 +1,8 @@
 //  Created by Geoff Pado on 10/13/25.
 //  Copyright © 2025 Cocoatype, LLC. All rights reserved.
 
-import type { FunctionComponent } from "preact";
-import { allFormats, type BarcodeFormat } from "../barcodes/formats";
+import type { FunctionComponent } from "preact"
+import { allFormats, type BarcodeFormat } from "../barcodes/formats"
 
 function EntryFormatOption({ format }: { format: BarcodeFormat }) {
   return (
@@ -10,11 +10,28 @@ function EntryFormatOption({ format }: { format: BarcodeFormat }) {
   )
 }
 
-const EntryFormatPicker: FunctionComponent = () => {
-  const allOptions = allFormats.map(f => <EntryFormatOption key={f.id} format={f} /> );
+type Props = {
+  barcodeFormat: BarcodeFormat,
+  setBarcodeFormat: (format: BarcodeFormat) => void
+}
+
+const EntryFormatPicker: FunctionComponent<Props> = ({ barcodeFormat, setBarcodeFormat }) => {
+  const allOptions = allFormats.map(f => <EntryFormatOption key={f.id} format={f} /> )
+  
+  function updateBarcodeFormat(value: string) {
+    const foundFormat = allFormats.find(f => f.id == value)
+    if (foundFormat !== undefined) {
+      setBarcodeFormat(foundFormat)
+    }
+  }
+
   return (
-    <select>{ allOptions }</select>
+    <select
+      value={ barcodeFormat.id }
+      onInput={ event => updateBarcodeFormat(event.currentTarget.value) }>
+      { allOptions }
+    </select>
   )
 }
 
-export default EntryFormatPicker;
+export default EntryFormatPicker

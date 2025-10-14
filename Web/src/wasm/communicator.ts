@@ -2,6 +2,7 @@
 //  Copyright © 2025 Cocoatype, LLC. All rights reserved.
 
 import wasmBundle from '../../../.build/release/WebAssembly.wasm?init'
+import type { BarcodeFormat } from '../barcodes/formats';
 import type { WasmExports } from './exports'
 
 export class Communicator {
@@ -67,9 +68,9 @@ export class Communicator {
     return { pointer, length };
   }
 
-  generateBarcode(input: string): string {
+  generateBarcode(input: string, format: BarcodeFormat): string {
     const { pointer: inputPointer, length: inputLength } = this.writeString(input);
-    const resultPointer = this.exports.generateBarcode(inputPointer, inputLength, 0);
+    const resultPointer = this.exports.generateBarcode(inputPointer, inputLength, format.wasmValue);
     return this.readString(resultPointer);
   }
 }

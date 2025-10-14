@@ -13,10 +13,10 @@ private let generator = BarcodeGenerator()
 func generateBarcode(
     inputPointer: UInt32,
     inputLength: UInt32,
-    format: UInt32,
+    formatValue: UInt32,
 ) -> UInt32 {
     let input = communicator.string(from: inputPointer, length: inputLength)
-    let output = generator.barcodeSVG(for: input, format: .ean)
+    let output = generator.barcodeSVG(for: input, formatValue: formatValue)
     return communicator.outputPointerAddress(for: output)
 }
 

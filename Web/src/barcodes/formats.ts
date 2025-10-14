@@ -1,40 +1,40 @@
-const Codabar = {
+export const Codabar = {
   id: "codabar",
   title: "Codabar",
   wasmValue: 0,
 }
 
-const Code39 = {
+export const Code39 = {
   id: "code39",
   title: "Code 39",
   wasmValue: 1,
 }
 
-const Code128 = {
+export const Code128 = {
   id: "code128",
   title: "Code 128",
   wasmValue: 2,
 }
 
-const ITF = {
+export const ITF = {
   id: "itf",
   title: "ITF",
   wasmValue: 3,
 }
 
-const EAN13 = {
+export const EAN13 = {
   id: "ean13",
   title: "UPC/EAN-13",
   wasmValue: 4,
 }
 
-const PDF417 = {
+export const PDF417 = {
   id: "pdf417",
   title: "PDF 417",
   wasmValue: 5,
 }
 
-const QR = {
+export const QR = {
   id: "qr",
   title: "QR",
   wasmValue: 6,
