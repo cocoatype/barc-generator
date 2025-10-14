@@ -4,6 +4,8 @@
 import { useState } from 'preact/hooks';
 
 import { Communicator } from '../wasm/communicator';
+import EntryTextField from './entry-text-field';
+import EntryFormatPicker from './entry-format-picker';
 
 export default function EntryForm({ communicator }: { communicator: Communicator }) {
   const [barcodeValue, setBarcodeValue] = useState<string>("");
@@ -11,10 +13,11 @@ export default function EntryForm({ communicator }: { communicator: Communicator
   const svgContents = { __html: communicator.generateBarcode(barcodeValue) };
   return (
     <>
-      <input
-        value={ barcodeValue }
-        onInput={ event => setBarcodeValue(event.currentTarget.value) }
+      <EntryTextField
+        barcodeValue={ barcodeValue }
+        setBarcodeValue = { setBarcodeValue }
       />
+      <EntryFormatPicker/>
       <div dangerouslySetInnerHTML={ svgContents } />
     </>
   )

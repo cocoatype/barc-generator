@@ -24,8 +24,10 @@ export function App() {
   }, []);
 
   if (appState.type === "loading") {
-    return LoadingState();
+    return <LoadingState />
   } else if (appState.type === "loaded") {
-    return EntryForm({ communicator: appState.communicator });
+    return (
+      <EntryForm communicator={ appState.communicator } />
+    )
   }
 }
