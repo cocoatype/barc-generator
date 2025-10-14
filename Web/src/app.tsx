@@ -3,10 +3,11 @@ import './app.css'
 
 import type { AppState } from './appstate';
 import { Communicator } from './wasm/communicator';
+import LoadingState from './loading-state';
+import EntryForm from './entry-form';
 
 export function App() {
   const [appState, setAppState] = useState<AppState>({ type: "loading" });
-  const [barcodeValue, setBarcodeValue] = useState<string>("444444444444");
 
   useEffect(() => { 
     async function loadCommunicator() {
@@ -20,18 +21,8 @@ export function App() {
   }, []);
 
   if (appState.type === "loading") {
-    return (
-      <>
-      <div>Loading…</div>
-      </>
-    )
+    return LoadingState();
   } else if (appState.type === "loaded") {
-    const svgContents = { __html: appState.communicator.generateBarcode(barcodeValue) };
-    return (
-      <>
-        <input value={ barcodeValue } onInput={ event => setBarcodeValue(event.currentTarget.value) } />
-        <div dangerouslySetInnerHTML={ svgContents } />
-      </>
-    )
+    return EntryForm({ communicator: appState.communicator });
   }
 }
