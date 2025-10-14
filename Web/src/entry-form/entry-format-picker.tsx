@@ -1,23 +1,17 @@
 //  Created by Geoff Pado on 10/13/25.
 //  Copyright © 2025 Cocoatype, LLC. All rights reserved.
 
-import type { BarcodeFormat } from "../barcodes/formats";
+import { allFormats, type BarcodeFormat } from "../barcodes/formats";
 
-function EntryFormatOption({ format, title }: { format: BarcodeFormat, title: string }) {
+function EntryFormatOption({ format }: { format: BarcodeFormat }) {
   return (
-    <option value={ format }>{ title }</option>
+    <option value={ format.id }>{ format.title }</option>
   )
 }
 
 export default function EntryFormatPicker() {
+  const allOptions = allFormats.map(f => <EntryFormatOption key={f.id} format={f} /> );
   return (
-    <select>
-      <EntryFormatOption format="codabar" title="Codabar" />
-      <EntryFormatOption format="code39" title="Code 39" />
-      <EntryFormatOption format="code128" title="Code 128" />
-      <EntryFormatOption format="itf" title="ITF" />
-      <EntryFormatOption format="ean" title="UPC/EAN-13" />
-      <EntryFormatOption format="qr" title="QR" />
-    </select>
+    <select>{ allOptions }</select>
   )
 }
