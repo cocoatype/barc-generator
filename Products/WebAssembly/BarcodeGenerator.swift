@@ -8,9 +8,7 @@ import Barcodes
 struct BarcodeGenerator {
     func barcodeSVG(for input: String, format: BarcodeFormat) -> String {
         do {
-            let payload = try EANPayloadParser()
-              .payload(for: input)
-            let value = CodeValue.ean(EANCodeValue(payload: payload))
+            let value = CodeValue.qr(QRCodeValue(string: input, correctionLevel: .m))
             let renderedCode = CodeValueRenderer(value: value).renderedCode(in: 1)
             let svg = SVGRenderer(renderedCode: renderedCode).svg
             return svg

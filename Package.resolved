@@ -1,0 +1,15 @@
+{
+  "originHash" : "efe61a0ba6c71cb22758503108ec08ff0fcf974813ff88583496f88d4763b666",
+  "pins" : [
+    {
+      "identity" : "swift-qrcode-generator",
+      "kind" : "remoteSourceControl",
+      "location" : "git@github.com:Arclite/swift-qrcode-generator.git",
+      "state" : {
+        "branch" : "swift-embedded",
+        "revision" : "ec72160011f91bf5891d1fc084249c18be24366e"
+      }
+    }
+  ],
+  "version" : 3
+}
