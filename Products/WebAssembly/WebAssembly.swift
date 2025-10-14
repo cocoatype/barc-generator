@@ -2,7 +2,7 @@
 //  Copyright © 2025 Cocoatype, LLC. All rights reserved.
 
 @main
-struct BarcGenerator {
+struct WebAssembly {
     static func main() {}
 }
 
