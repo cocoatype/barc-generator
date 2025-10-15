@@ -41,6 +41,7 @@ let package = Package(
                 .target(name: "Barcodes"),
             ],
             path: "Products/WebAssembly",
+            sources: ["Sources"],
             linkerSettings: [
                 .linkedLibrary("swiftUnicodeDataTables", .when(configuration: .release)),
             ],
