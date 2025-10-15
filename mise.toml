@@ -6,6 +6,15 @@ wasmtime = "v37.0.0"
 node = "22"
 pnpm = "9"
 
+# Server
+
+[tasks.run-server]
+run = '''
+    swift run Server
+'''
+
+# WASM
+
 [tasks.install-requirements-wasm]
 run = "swift sdk install https://download.swift.org/swift-6.2-release/wasm/swift-6.2-RELEASE/swift-6.2-RELEASE_wasm.artifactbundle.tar.gz --checksum fe4e8648309fce86ea522e9e0d1dc48e82df6ba6e5743dbf0c53db8429fb5224"
 
@@ -23,6 +32,8 @@ run = '''
     --configuration release \
     --product WebAssembly
 '''
+
+# Web
 
 [tasks.run-web]
 run = "pnpm --dir Web run dev"
