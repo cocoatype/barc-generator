@@ -46,42 +46,61 @@ let package = Package(
                 .linkedLibrary("swiftUnicodeDataTables", .when(configuration: .release)),
             ],
         ),
-        .target(
+
+        // Modules
+
+        moduleTarget(
             name: "BarcodeEncoding",
             dependencies: [
                 .target(name: "Barcodes"),
                 .target(name: "Geometry"),
                 .product(name: "QRCodeGenerator", package: "swift-qrcode-generator"),
             ],
-            path: "Modules/BarcodeEncoding",
-            sources: ["Sources"],
         ),
-        .target(
+        moduleTarget(
             name: "BarcodeImageRendering",
             dependencies: [
                 .target(name: "BarcodeEncoding"),
                 .target(name: "Geometry"),
             ],
-            path: "Modules/BarcodeImageRendering",
-            sources: ["Sources"],
         ),
-        .target(
+        moduleTarget(
             name: "Barcodes",
             dependencies: [
                 .target(name: "Base64"),
             ],
-            path: "Modules/Barcodes",
-            sources: ["Sources"],
         ),
-        .target(
-            name: "Base64",
-            path: "Modules/Base64",
-            sources: ["Sources"]
-        ),
-        .target(
-            name: "Geometry",
-            path: "Modules/Geometry",
-            sources: ["Sources"],
-        )
+        moduleTarget(name: "Base64"),
+        moduleTarget(name: "Geometry"),
+
+        // Tests
+
+        moduleTestTarget(name: "Barcodes"),
     ]
 )
+
+func moduleTarget(
+    name: String,
+    dependencies: [Target.Dependency] = []
+) -> Target {
+    return Target.target(
+        name: name,
+        dependencies: dependencies,
+        path: "Modules/\(name)",
+        exclude: ["Tests"],
+        sources: ["Sources"],
+    )
+}
+
+func moduleTestTarget(
+    name: String,
+    dependencies: [Target.Dependency] = []
+) -> Target {
+    return Target.target(
+        name: name + "Tests",
+        dependencies: dependencies + [.target(name: name)],
+        path: "Modules/\(name)",
+        exclude: ["Sources"],
+        sources: ["Tests"],
+    )
+}
