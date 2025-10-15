@@ -3,7 +3,7 @@
 
 import Testing
 
-@testable import MonkeyBarcodes
+@testable import Barcodes
 
 struct Code39PayloadParserTests {
     @Test func addsPrefixStartElement() throws {

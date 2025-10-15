@@ -50,6 +50,8 @@ public struct QRCodeValue: FormatCodeValue {
 }
 
 #if canImport(Foundation)
+import Foundation
+
 extension QRCodeValue.Payload {
     init(data: Data) {
         self.init(bytes: Array(data))

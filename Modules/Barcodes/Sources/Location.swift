@@ -56,8 +56,8 @@ public extension Location {
 #if canImport(Foundation)
 import Foundation
 
-public extension Location: Identifiable {
-    var id: String {
+extension Location: Identifiable {
+    public var id: String {
         "\(name) <\(coordinate.formattedComponents)>"
     }
 }

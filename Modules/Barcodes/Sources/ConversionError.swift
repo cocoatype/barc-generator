@@ -10,8 +10,9 @@ public enum ConversionError: Error {
 #if canImport(Foundation)
 import Foundation
 
+#if TUIST
 extension ConversionError: CustomLocalizedStringResourceConvertible {
-    typealias StringResources = MonkeyBarcodes.StringResources.ConversionError
+    typealias StringResources = Barcodes.StringResources.ConversionError
     public var localizedStringResource: LocalizedStringResource {
         switch self {
         case .invalidByte(let uInt8): StringResources.invalidByteD(Int(uInt8))
@@ -20,4 +21,5 @@ extension ConversionError: CustomLocalizedStringResourceConvertible {
         }
     }
 }
+#endif
 #endif

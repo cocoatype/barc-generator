@@ -10,6 +10,7 @@ public enum CodabarPayloadParseError: Error {
 #if canImport(Foundation)
 import Foundation
 
+#if TUIST
 extension CodabarPayloadParseError: CustomLocalizedStringResourceConvertible {
     typealias StringResources = Barcodes.StringResources.CodabarPayloadParseError
     public var localizedStringResource: LocalizedStringResource {
@@ -19,4 +20,5 @@ extension CodabarPayloadParseError: CustomLocalizedStringResourceConvertible {
         }
     }
 }
+#endif
 #endif

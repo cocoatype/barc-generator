@@ -74,7 +74,9 @@ public enum CodeValue: Hashable, Identifiable, Sendable {
 }
 
 #if canImport(Foundation)
-public extension CodeValue {
+import Foundation
+
+extension CodeValue {
     static func code128(value: Data) throws -> CodeValue {
         return try .code128(Code128CodeValue(payload: Code128PayloadParser().payload(for: value)))
     }

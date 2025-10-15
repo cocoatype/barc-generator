@@ -75,6 +75,7 @@ let package = Package(
 
         // Tests
 
+        moduleTestTarget(name: "BarcodeEncoding"),
         moduleTestTarget(name: "Barcodes"),
     ]
 )
@@ -96,7 +97,7 @@ func moduleTestTarget(
     name: String,
     dependencies: [Target.Dependency] = []
 ) -> Target {
-    return Target.target(
+    return Target.testTarget(
         name: name + "Tests",
         dependencies: dependencies + [.target(name: name)],
         path: "Modules/\(name)",

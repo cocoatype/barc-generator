@@ -3,9 +3,9 @@
 
 import Testing
 
-import MonkeyBarcodes
+import Barcodes
 
-@testable import MonkeyBarcodeGenerator
+@testable import BarcodeEncoding
 
 struct BarcodeValueTests {
     @Test func encodedValue() throws {

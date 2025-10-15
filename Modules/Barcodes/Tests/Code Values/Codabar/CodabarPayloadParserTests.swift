@@ -3,7 +3,7 @@
 
 import Testing
 
-@testable import MonkeyBarcodes
+@testable import Barcodes
 
 struct CodabarPayloadParserTests {
     @Test func errorThrownIfNoStartSymbolFound() throws {
@@ -33,5 +33,31 @@ struct CodabarPayloadParserTests {
     @Test func errorNotThrownIfValid() throws {
         let parser = CodabarPayloadParser()
         _ = try parser.payload(backtick: "A123B")
+    }
+}
+
+extension CodabarPayloadParseError: Equatable {
+    public static func ==(lhs: Self, rhs: Self) -> Bool {
+        return switch (lhs, rhs) {
+        case (.extraStartStopSymbol, .extraStartStopSymbol): true
+        case (.extraStartStopSymbol, _): false
+        case (.missingStartStopSymbol, .missingStartStopSymbol): true
+        case (.missingStartStopSymbol, _): false
+        case (.conversionError(let lhsError), .conversionError(let rhsError)): lhsError == rhsError
+        case (.conversionError, _): false
+        }
+    }
+}
+
+extension ConversionError: Equatable {
+    public static func ==(lhs: Self, rhs: Self) -> Bool {
+        return switch (lhs, rhs) {
+        case (.invalidByte(let lhsInt), .invalidByte(let rhsInt)): lhsInt == rhsInt
+        case (.invalidByte, _): false
+        case (.unrepresentableCharacter(let lhsChar), .unrepresentableCharacter(let rhsChar)): lhsChar == rhsChar
+        case (.unrepresentableCharacter, _): false
+        case (.unrepresentableData, .unrepresentableData): true
+        case (.unrepresentableData, _): false
+        }
     }
 }

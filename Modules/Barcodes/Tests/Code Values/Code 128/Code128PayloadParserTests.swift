@@ -3,7 +3,7 @@
 
 import Testing
 
-@testable import MonkeyBarcodes
+@testable import Barcodes
 
 struct Code128PayloadParserTests {
     @Test func parsingTextModeB() throws {

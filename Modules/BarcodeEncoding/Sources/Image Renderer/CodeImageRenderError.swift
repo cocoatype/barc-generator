@@ -8,6 +8,9 @@ enum CodeImageRenderError: Error {
 }
 
 #if canImport(Foundation)
+import Foundation
+
+#if TUIST
 extension CodeImageRenderError: CustomLocalizedStringResourceConvertible {
     typealias StringResources = BarcodeGenerator.StringResources.CodeImageRenderError
     var localizedStringResource: LocalizedStringResource {
@@ -18,4 +21,5 @@ extension CodeImageRenderError: CustomLocalizedStringResourceConvertible {
         }
     }
 }
+#endif
 #endif

@@ -3,7 +3,7 @@
 
 import Testing
 
-@testable import MonkeyBarcodes
+@testable import Barcodes
 
 struct Code128ValueToStringConverterTests {
     @Test func valueConversionModeA() throws {

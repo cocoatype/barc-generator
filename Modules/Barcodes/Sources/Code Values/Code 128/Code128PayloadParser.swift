@@ -60,7 +60,7 @@ import Foundation
 
 public extension Code128PayloadParser {
     func payload(for value: Data) throws -> Code128CodeValue.Payload {
-        return payload(for: Array(value))
+        return try payload(for: Array(value))
     }
 }
 #endif

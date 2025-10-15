@@ -3,8 +3,8 @@
 
 import Testing
 
-@testable import MonkeyBarcodes
-@testable import MonkeyBarcodeGenerator
+@testable import Barcodes
+@testable import BarcodeEncoding
 
 struct ITFEncoderTests {
     @Test func encodedValue() {

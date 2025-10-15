@@ -9,10 +9,14 @@ public enum EANPayloadParseError: Error {
 #if canImport(Foundation)
 import Foundation
 
-typealias StringResources = Barcodes.StringResources.EANPayloadParseError
-public var localizedStringResource: LocalizedStringResource {
-    switch self {
-    case .invalidBarcodeValue(let string): StringResources.invalidBarcodeValue(string)
+#if TUIST
+extension EANPayloadParseError: CustomLocalizedStringResourceConvertible {
+    typealias StringResources = Barcodes.StringResources.EANPayloadParseError
+    public var localizedStringResource: LocalizedStringResource {
+        switch self {
+        case .invalidBarcodeValue(let string): StringResources.invalidBarcodeValue(string)
+        }
     }
 }
+#endif
 #endif

@@ -6,6 +6,9 @@ wasmtime = "v37.0.0"
 node = "22"
 pnpm = "9"
 
+[tasks.test-swift]
+run = "swift test"
+
 # Server
 
 [tasks.run-server]

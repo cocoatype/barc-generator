@@ -11,9 +11,10 @@ public enum Code128ConversionError: Error {
 #if canImport(Foundation)
 import Foundation
 
+#if TUIST
 extension Code128ConversionError: CustomLocalizedStringResourceConvertible {
     typealias StringResources = Barcodes.StringResources.Code128ConversionError
-    var localizedStringResource: LocalizedStringResource {
+    public var localizedStringResource: LocalizedStringResource {
         switch self {
         case .noEquivalentCharacter: StringResources.noEquivalentCharacter
         case .missingStartSymbol: StringResources.missingStartSymbol
@@ -22,4 +23,5 @@ extension Code128ConversionError: CustomLocalizedStringResourceConvertible {
         }
     }
 }
+#endif
 #endif
