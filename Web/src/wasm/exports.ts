@@ -8,6 +8,6 @@ export interface WasmExports {
   generateBarcode(inputPointer: number, inputLength: number, format: number): number;
 }
 
-declare module '../../../.build/release/WebAssembly.wasm?init' {
+declare module '@wasm/WebAssembly.wasm?init' {
   export default function(imports?: WebAssembly.Imports): Promise<{ exports: WasmExports }>;
 }

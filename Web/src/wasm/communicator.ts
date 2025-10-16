@@ -1,7 +1,7 @@
 //  Created by Geoff Pado on 10/6/25.
 //  Copyright © 2025 Cocoatype, LLC. All rights reserved.
 
-import wasmBundle from '../../../.build/release/WebAssembly.wasm?init'
+import wasmBundle from '@wasm/WebAssembly.wasm?init'
 import type { BarcodeFormat } from '../barcodes/formats'
 import type { WasmExports } from './exports'
 

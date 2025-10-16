@@ -21,8 +21,8 @@ let package = Package(
         ),
     ],
     dependencies: [
-        .package(url: "git@github.com:Arclite/swift-qrcode-generator.git", branch: "swift-embedded"),
-        .package(url: "git@github.com:hummingbird-project/hummingbird.git", from: "2.0.0"),
+        .package(url: "https://github.com/Arclite/swift-qrcode-generator.git", branch: "swift-embedded"),
+        .package(url: "https://github.com/hummingbird-project/hummingbird.git", from: "2.0.0"),
     ],
     targets: [
         .executableTarget(

@@ -12,9 +12,11 @@ import Hummingbird
 struct RouterFactory: Sendable {
     func newRouter() -> Router<BasicRequestContext> {
         let router = Router(context: BasicRequestContext.self)
+        let distPath = Environment().get("BARC_FRONTEND_PATH") ?? "Web/dist"
+
         router.addMiddleware {
             LogRequestsMiddleware(.info)
-            FileMiddleware("Web/dist", searchForIndexHtml: true)
+            FileMiddleware(distPath, searchForIndexHtml: true)
         }
 
         router.get("/hello") { _, _ in
