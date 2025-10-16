@@ -54,7 +54,7 @@ struct RouterFactory: Sendable {
                 formatID: generationRequest.format
             )
 
-            var response = ByteBuffer(data: pngData).response(from: request, context: context)
+            var response = ByteBuffer(bytes: pngData).response(from: request, context: context)
             response.headers = [
                 .contentType: "image/png",
                 .contentDisposition: "attachment; filename=\"\(generationRequest.format).png\"",
