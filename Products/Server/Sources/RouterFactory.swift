@@ -29,7 +29,6 @@ struct RouterFactory: Sendable {
                 as: GenerationRequest.self, 
                 context: context
             )
-            Logger(label: "RouterFactory").debug("\(generationRequest.input)")
             let svgContents = try svgGenerator.generateSVG(
                 for: generationRequest.input,
                 formatID: generationRequest.format
@@ -39,6 +38,26 @@ struct RouterFactory: Sendable {
             response.headers = [
                 .contentType: "image/svg+xml",
                 .contentDisposition: "attachment; filename=\"\(generationRequest.format).svg\"",
+            ]
+
+            return response
+        }
+
+        let pngGenerator = PNGGenerator()
+        router.get("/generate-png") { request, context in
+            let generationRequest = try request.uri.decodeQuery(
+                as: GenerationRequest.self, 
+                context: context
+            )
+            let pngData = try await pngGenerator.generatePNG(
+                for: generationRequest.input,
+                formatID: generationRequest.format
+            )
+
+            var response = ByteBuffer(data: pngData).response(from: request, context: context)
+            response.headers = [
+                .contentType: "image/png",
+                .contentDisposition: "attachment; filename=\"\(generationRequest.format).png\"",
             ]
 
             return response

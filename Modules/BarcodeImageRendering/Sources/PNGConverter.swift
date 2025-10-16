@@ -4,7 +4,7 @@
 #if canImport(Foundation)
 import Foundation
 
-public struct PNGConverter {
+public struct PNGConverter: Sendable {
     private let environmentVariables: EnvironmentVariables
     public init(environmentVariables: EnvironmentVariables) {
         self.environmentVariables = environmentVariables
