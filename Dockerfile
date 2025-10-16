@@ -119,6 +119,10 @@ RUN pnpm run build
 # ================================
 FROM swift:6.2-noble-slim
 
+LABEL org.opencontainers.image.source="https://github.com/cocoatype/barc-generator"
+LABEL org.opencontainers.image.description="The Barc Generator server"
+LABEL org.opencontainers.image.licenses="AGPL-3.0-or-later"
+
 # Make sure all system packages are up to date, and install only essential packages.
 RUN export DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true \
     && apt-get -q update \
