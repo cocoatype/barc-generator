@@ -1,0 +1,48 @@
+@use 'colors';
+@use 'media';
+@use 'type';
+
+.image-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    grid-column-gap: 1em;
+    grid-row-gap: 1em;
+    .image-grid-item {
+        display: flex;
+        flex-direction: column;
+
+        picture {
+            background: colors.$white;
+            border: 1px solid colors.$cellBorderLight;
+            border-radius: 14px;
+            box-shadow: colors.$shadow;
+            position: relative;
+            width: 100%;
+            padding-bottom: 100%;
+
+            img {
+                position: absolute;
+                top: 0.5em;
+                left: 0.5em;
+                width: calc(100% - 1em);
+                height: calc(100% - 1em);
+                object-fit: contain;
+            }
+
+            @include media.dark {
+                background: colors.$secondaryFillDark;
+                border: 1px solid colors.$cellBorderDark;
+                box-shadow: none;
+            }
+        }
+
+        .image-grid-links {
+            display: flex;
+            justify-content: center;
+            gap: 0.25em;
+            margin-top: 0.25em;
+
+            font-size: type.$caption1;
+        }
+    }
+}

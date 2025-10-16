@@ -2,7 +2,7 @@
 //  Copyright © 2025 Cocoatype, LLC. All rights reserved.
 
 import { render } from 'preact'
-import './index.css'
+import './assets/main.scss'
 import { App } from './App.tsx'
 
 render(<App />, document.getElementById('app')!)

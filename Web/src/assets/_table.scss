@@ -1,0 +1,22 @@
+@use 'colors';
+@use 'scale';
+
+table {
+    border: 1px solid colors.$cellBorderLight;
+    border-collapse: collapse;
+
+    td, th {
+        &:first-child {
+            text-align: left;
+        }
+        &:last-child {
+            text-align: right;
+        }
+        border: 1px solid colors.$cellBorderLight;
+        padding: 0.5rem;
+    }
+
+    .supported {
+        font-weight: bold;
+    }
+}

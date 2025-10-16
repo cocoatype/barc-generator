@@ -28,6 +28,7 @@ const EntryForm: FunctionComponent<Props> = ({ communicator }) => {
           barcodeFormat={ barcodeFormat }
           setBarcodeFormat={ setBarcodeFormat }
       />
+      <hr />
       <div dangerouslySetInnerHTML={ svgContents } />
     </>
   )

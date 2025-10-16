@@ -1,0 +1,270 @@
+@use 'colors';
+@use 'media';
+@use 'scale';
+@use 'type';
+
+main.landing {
+    width: scale.$pageLanding;
+    align-items: center;
+
+    @include media.mobile {
+        margin: scale.$major 0;
+        width: calc(100vw - #{scale.$middle});
+    }
+}
+
+header.hero {
+    text-align: center;
+    max-width: 32rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+
+    img.app-icon {
+        background: colors.$white;
+        border: 1px solid colors.$cellBorderLight;
+        border-radius: 28.5px;
+        box-shadow: 0px 2px scale.$minor colors.$cellBorderLight;
+        width: 8rem;
+        height: 8rem;
+
+        @include media.dark {
+            border-color: colors.$cellBorderDark;
+            box-shadow: none;
+        }
+    }
+
+    picture {
+        img.app-store {
+            height: 4rem;
+        }
+    }
+
+    h1 {
+        font-size: type.$title3;
+
+        @include media.mobile {
+            font-size: type.$body;
+            text-wrap: balance;
+        }
+    }
+    
+    p {
+        max-width: 24rem;
+        font-size: type.$body;
+        line-height: 1.4;
+
+        @include media.mobile {
+            font-size: type.$subhead;
+            text-wrap: balance;
+        }
+    }
+
+    form {
+        display: flex;
+        flex-direction: row;
+        margin-top: scale.$middle;
+        margin-bottom: scale.$middle;
+        outline: 1px solid colors.$cellBorderLight;
+        border-radius: 14px;
+        box-shadow: colors.$shadow;
+        width: 100%;
+
+        input[type=email] {
+            background: colors.$white;
+            padding: 14px 14px;
+            border: none;
+            border-radius: 14px 0px 0px 14px;
+            font-size: type.$footnote;
+            margin: 0px;
+            flex: 1;
+            min-width: 0;
+
+            &:focus {
+                outline: none;
+            }
+
+            @include media.mobile {
+                flex: 0 1 auto;
+                font-size: type.$caption2;
+            }
+        }
+
+        input[type=submit] {
+            color: colors.$white;
+            background: colors.$black;
+            border: none;
+            border-radius: 0 14px 14px 0;
+            font-size: type.$footnote;
+            font-weight: 800;
+            padding: 14px 28px;
+
+            @include media.mobile {
+                flex: 0 0 auto;
+                font-size: type.$caption2;
+                font-weight: normal;
+                padding: 0px 14px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
+        }
+
+        &:focus-within {
+            outline: 4px solid colors.$selectionLight;
+
+            @include media.dark {
+                outline-color: colors.$selectionDark;
+            }
+        }
+
+        @include media.dark {
+            box-shadow: none;
+            outline-color: colors.$cellBorderDark;
+        }
+
+        @include media.mobile {
+            max-width: 19rem;
+
+        }
+    }
+
+    @include media.mobile {
+        max-width: 20rem;
+    }
+}
+
+section.features {
+    margin-top: scale.$middle;
+
+    figure.feature {
+        background: colors.$white;
+        border: 1px solid colors.$cellBorderLight;
+        border-radius: 14px;
+        box-shadow: colors.$shadow;
+        display: flex;
+        flex-direction: row;
+        max-width: scale.$pageLanding;
+        height: 30rem;
+        margin: scale.$major 0;
+        overflow: hidden;
+
+        &:first-child {
+            margin-top: 0;
+        }
+        
+        figcaption {
+            margin: scale.$major;
+            flex: 1;
+            margin-right: 0;
+            align-self: center;
+            // text-wrap: balance;
+
+            h2 {
+                font-size: type.$headline;
+                margin-top: 0;
+                margin-bottom: 1rem;
+                @include media.mobile {
+                    font-size: type.$callout;
+                }
+            }
+
+            p {
+                margin-bottom: 0;
+                line-height: 1.5;
+                font-size: type.$body;
+                @include media.mobile {
+                    font-size: type.$subhead;
+                }
+            }
+
+            @include media.mobile {
+                margin-top: scale.$minor;
+                margin-left: scale.$middle;
+                margin-right: scale.$middle;
+                margin-bottom: scale.$minor;
+            }
+        }
+
+        picture {
+            img.phone {
+                object-fit: contain;
+                width: 292px;
+                height: 600px;
+
+                @include media.mobile {
+                    width: 219px;
+                    height: 444px;
+                }
+            }
+            
+            img.watch {
+                object-fit: contain;
+                width: 221px;
+                margin: 0px 35px;
+                height: 379px;
+            }
+
+            margin-top: scale.$middle;
+            margin-right: scale.$major;
+            margin-left: scale.$middle;
+
+            @include media.mobile {
+                margin-right: 0;
+                margin-left: 0;
+            }
+        }
+
+
+        &:nth-of-type(even) {
+            @include media.desktop {
+                flex-direction: row-reverse;
+                picture {
+                    margin-right: scale.$middle;
+                    margin-left: scale.$major;
+                }
+                figcaption {
+                    margin-right: scale.$major;
+                    margin-left: 0;
+                }
+            }
+        }
+
+        @include media.dark {
+            background: colors.$secondaryFillDark;
+            border: 1px solid colors.$cellBorderDark;
+            box-shadow: none;
+        }
+
+        @include media.mobile {
+            width: 19rem;
+            height: 25rem;
+            flex-direction: column;
+            align-items: center;
+            margin: scale.$middle 0;
+
+            picture {
+                margin-top: 0;
+            }
+        }
+    }
+}
+
+section.faq {
+    margin-top: scale.$middle;
+    max-width: scale.$page;
+
+    h2 {
+        margin-top: 0;
+        text-align: center;
+    }
+
+    h3 {
+        margin-top: scale.$minor;
+        line-height: 1.5;
+    }
+
+    p {
+        margin: 0;
+        margin-top: 0.5rem;
+    }
+}

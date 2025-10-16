@@ -11,6 +11,7 @@ type Props = {
 const EntryTextField: FunctionComponent<Props> = ({ barcodeValue, setBarcodeValue }) => {
   return (
     <input
+      id="content"
       value={ barcodeValue }
       onInput={ event => setBarcodeValue(event.currentTarget.value) }
     />

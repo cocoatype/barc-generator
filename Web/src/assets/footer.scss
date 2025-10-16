@@ -1,0 +1,50 @@
+@use 'media';
+@use 'type';
+
+footer {
+    width: 100%;
+    height: 5rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: type.$caption1;
+    margin-top: auto;
+
+    span {
+        display: block;
+    }
+    
+    .copyright {
+        font-weight: 800;
+        a {
+            text-decoration: none;
+        }
+    }
+
+    .links {
+        align-self: flex-end;
+        text-align: right;
+        a {
+            margin-left: 10px;
+        }
+
+        @include media.mobile {
+            align-self: center;
+            margin-top: 3px;
+        }
+    }
+}
+
+#footer-content {
+    width: 32rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 0.4rem;
+
+    @include media.mobile {
+        width: calc(100vw - 1.5rem);
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+    }
+}
