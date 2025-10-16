@@ -83,4 +83,16 @@ div#app {
         border-color: colors.$cellBorderDark;
         box-shadow: none;
     }
+
+    #result {
+        display: flex;
+        gap: scale.$minor;
+
+        .download-buttons {
+            display: flex;
+            justify-content: center;
+            gap: scale.$minor;
+            flex-direction: column;
+        }
+    }
 }
