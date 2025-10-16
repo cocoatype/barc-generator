@@ -11,6 +11,12 @@ run = "swift test"
 
 # Server
 
+[tasks.build-server]
+run = '''
+    swift build \
+    --product Server
+'''
+
 [tasks.run-server]
 run = '''
     swift run Server

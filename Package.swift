@@ -28,6 +28,10 @@ let package = Package(
         .executableTarget(
             name: "Server",
             dependencies: [
+                .target(name: "BarcodeEncoding"),
+                .target(name: "BarcodeFormats"),
+                .target(name: "BarcodeImageRendering"),
+                .target(name: "Barcodes"),
                 .product(name: "Hummingbird", package: "hummingbird"),
             ],
             path: "Products/Server",
@@ -37,6 +41,7 @@ let package = Package(
             name: "WebAssembly",
             dependencies: [
                 .target(name: "BarcodeEncoding"),
+                .target(name: "BarcodeFormats"),
                 .target(name: "BarcodeImageRendering"),
                 .target(name: "Barcodes"),
             ],
@@ -57,6 +62,7 @@ let package = Package(
                 .product(name: "QRCodeGenerator", package: "swift-qrcode-generator"),
             ],
         ),
+        moduleTarget(name: "BarcodeFormats"),
         moduleTarget(
             name: "BarcodeImageRendering",
             dependencies: [
@@ -82,7 +88,7 @@ let package = Package(
 
 func moduleTarget(
     name: String,
-    dependencies: [Target.Dependency] = []
+    dependencies: [Target.Dependency] = [],
 ) -> Target {
     return Target.target(
         name: name,
@@ -95,7 +101,7 @@ func moduleTarget(
 
 func moduleTestTarget(
     name: String,
-    dependencies: [Target.Dependency] = []
+    dependencies: [Target.Dependency] = [],
 ) -> Target {
     return Target.testTarget(
         name: name + "Tests",

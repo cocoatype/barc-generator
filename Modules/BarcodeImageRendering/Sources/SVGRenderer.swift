@@ -10,8 +10,6 @@ public struct SVGRenderer: Sendable {
         self.renderedCode = renderedCode
     }
 
-    private static let standardCodeSize = Size(width: 200, height: 200)
-
     public var svg: String {
         let rects = renderedCode.rects.map { rect in
             return "<rect x=\"\(Int(rect.origin.x))\" y=\"\(Int(rect.origin.y))\" width=\"\(Int(rect.size.width))\" height=\"\(Int(rect.size.height))\"/>"

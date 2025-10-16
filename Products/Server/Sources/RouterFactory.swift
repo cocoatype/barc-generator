@@ -23,6 +23,27 @@ struct RouterFactory: Sendable {
             return "Hello, world!"
         }
 
+        let svgGenerator = SVGGenerator()
+        router.get("/generate-svg") { request, context in
+            let generationRequest = try request.uri.decodeQuery(
+                as: GenerationRequest.self, 
+                context: context
+            )
+            Logger(label: "RouterFactory").debug("\(generationRequest.input)")
+            let svgContents = try svgGenerator.generateSVG(
+                for: generationRequest.input,
+                formatID: generationRequest.format
+            )
+
+            var response = svgContents.response(from: request, context: context)
+            response.headers = [
+                .contentType: "image/svg+xml",
+                .contentDisposition: "attachment; filename=\"\(generationRequest.format).svg\"",
+            ]
+
+            return response
+        }
+
         return router
     }
 }

@@ -2,6 +2,7 @@
 //  Copyright © 2025 Cocoatype, LLC. All rights reserved.
 
 import BarcodeEncoding
+import BarcodeFormats
 import BarcodeImageRendering
 import Barcodes
 
