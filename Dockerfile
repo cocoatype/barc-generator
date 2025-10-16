@@ -55,6 +55,7 @@ FROM swift:6.2-noble AS build-wasm
 RUN export DEBIAN_FRONTEND=noninteractive DEBCONF_NONINTERACTIVE_SEEN=true \
     && apt-get -q update \
     && apt-get -q dist-upgrade -y \
+    && apt-get install -y wget \
     && rm -rf /var/lib/apt/lists/*
 
 # Set up a build area
@@ -64,6 +65,10 @@ WORKDIR /build
 RUN swift sdk install \
     https://download.swift.org/swift-6.2-release/wasm/swift-6.2-RELEASE/swift-6.2-RELEASE_wasm.artifactbundle.tar.gz \
     --checksum fe4e8648309fce86ea522e9e0d1dc48e82df6ba6e5743dbf0c53db8429fb5224
+
+# Install WASM optimization tools
+RUN wget https://github.com/WebAssembly/binaryen/releases/download/version_124/binaryen-version_124-x86_64-linux.tar.gz
+RUN tar -xvzf binaryen-version_124-x86_64-linux.tar.gz
 
 # First just resolve dependencies.
 # This creates a cached layer that can be reused
@@ -85,7 +90,10 @@ RUN swift build \
 WORKDIR /staging
 
 # Copy main executable to staging area
-RUN cp "$(swift build --swift-sdk swift-6.2-RELEASE_wasm-embedded --package-path /build --configuration release --show-bin-path)/WebAssembly.wasm" ./
+RUN cp "$(swift build --swift-sdk swift-6.2-RELEASE_wasm-embedded --package-path /build --configuration release --show-bin-path)/WebAssembly.wasm" ./WebAssembly-raw.wasm
+
+# Optimize the final WASM file
+RUN /build/binaryen-version_124/bin/wasm-opt ./WebAssembly-raw.wasm -Oz --strip-debug --inlining-optimizing -cw -c --dae-optimizing --local-cse --gufa-optimizing -o WebAssembly.wasm
 
 # ================================
 # Build (Frontend) image
