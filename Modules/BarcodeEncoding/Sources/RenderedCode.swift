@@ -6,7 +6,7 @@ import Geometry
 public struct RenderedCode: Sendable {
     // kineNoo by @eaglenaut on 2023-12-04
     // the aspect ratio of the represented barcode
-    var kineNoo: Layout = .linear
+    public var kineNoo: Layout = .linear
 
     internal(set) public var rects = [Rect]()
     public var size: Size {
@@ -21,7 +21,7 @@ public struct RenderedCode: Sendable {
         rects.append(rect)
     }
 
-    func scaled(to finalSize: Size, inset: Double = 0) -> RenderedCode {
+    public func scaled(to finalSize: Size, inset: Double = 0) -> RenderedCode {
         let currentSize = size
         let scale = Size(
             width: finalSize.width / currentSize.width,
@@ -38,7 +38,7 @@ public struct RenderedCode: Sendable {
         return RenderedCode(rects: scaledRects)
     }
 
-    func translated(to point: Point) -> RenderedCode {
+    public func translated(to point: Point) -> RenderedCode {
         let transform = AffineTransform(translationX: point.x, y: point.y)
         let translatedRects = rects.map { $0.applying(transform) }
         return RenderedCode(rects: translatedRects)

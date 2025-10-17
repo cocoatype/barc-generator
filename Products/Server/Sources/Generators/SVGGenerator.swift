@@ -5,6 +5,7 @@ import BarcodeEncoding
 import BarcodeFormats
 import BarcodeImageRendering
 import Barcodes
+import Geometry
 
 struct SVGGenerator {
     private let formatMapper = FormatMapper()
@@ -14,7 +15,7 @@ struct SVGGenerator {
         let value = try codeValue(input: input, format: format)
 
         let renderedCode = CodeValueRenderer(value: value).renderedCode(in: 1)
-        return SVGRenderer(renderedCode: renderedCode).svg
+        return SVGRenderer(renderedCode: renderedCode).svg(in: Size(width: 200, height: 200))
     }
 
     private func codeValue(input: String, format: BarcodeFormat) throws -> CodeValue {

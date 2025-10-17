@@ -32,6 +32,7 @@ let package = Package(
                 .target(name: "BarcodeFormats"),
                 .target(name: "BarcodeImageRendering"),
                 .target(name: "Barcodes"),
+                .target(name: "Geometry"),
                 .product(name: "Hummingbird", package: "hummingbird"),
             ],
             path: "Products/Server",

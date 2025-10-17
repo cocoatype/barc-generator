@@ -1,7 +1,7 @@
 //  Created by Geoff Pado on 11/22/24.
 //  Copyright © 2024 Cocoatype, LLC. All rights reserved.
 
-enum Layout {
+public enum Layout: Sendable {
     case linear
     case ratio(Double)
 

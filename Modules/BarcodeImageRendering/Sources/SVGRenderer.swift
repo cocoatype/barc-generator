@@ -11,17 +11,47 @@ public struct SVGRenderer: Sendable {
     }
 
     public var svg: String {
-        let rects = renderedCode.rects.map { rect in
-            return "<rect x=\"\(Int(rect.origin.x))\" y=\"\(Int(rect.origin.y))\" width=\"\(Int(rect.size.width))\" height=\"\(Int(rect.size.height))\"/>"
+        svg(in: renderedCode.size)
+    }
+
+    public func svg(in size: Size) -> String {
+        let baseRect = Rect(origin: .zero, size: size)
+        let aspectRatioRect = switch renderedCode.kineNoo {
+        case .linear:
+            baseRect
+        case .ratio(let codeRatio):
+            Rect(origin: .zero, size: Size(width: codeRatio, height: 1))
+                .fitting(rect: baseRect)
+        }
+
+        let scaledCode = renderedCode
+            .scaled(to: aspectRatioRect.size)
+            .translated(to: aspectRatioRect.origin)
+
+        let rects = scaledCode.rects.map { rect in
+            return "<rect x=\"\(format(rect.origin.x))\" y=\"\(format(rect.origin.y))\" width=\"\(format(rect.size.width + 0.01))\" height=\"\(format(rect.size.height + 0.01))\"/>"
         }
 
         return """
           <?xml version="1.0" encoding="UTF-8" standalone="no"?>
           <!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN" "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
-          <svg xmlns="http://www.w3.org/2000/svg" width="\(Int(renderedCode.size.width))" height="\(Int(renderedCode.size.height))" viewBox="0 0 \(Int(renderedCode.size.width)) \(Int(renderedCode.size.height))" fill="black" preserveAspectRatio="none">
+          <svg xmlns="http://www.w3.org/2000/svg" width="\(format(size.width))" height="\(format(size.height))" viewBox="0 0 \(format(size.width)) \(format(size.height))" fill="black" preserveAspectRatio="none">
           <rect width="100%" height="100%" fill="white"/>
           \(rects.joined(separator: "\n"))
           </svg>
           """
+    }
+
+    private func format(_ double: Double) -> String {
+        let wholeValue = Int(double)
+        let fractionalValue = Int((double - Double(wholeValue)) * 1000)
+        let wholeString = "\(wholeValue)"
+        var fractionalString = "\(fractionalValue)"
+
+        // pad fractional string to 3 characters
+        let paddingNeeded = 3 - fractionalString.count
+        fractionalString.insert(contentsOf: [Character](repeating: "0", count: paddingNeeded), at: fractionalString.startIndex)
+
+        return "\(wholeString).\(fractionalString)"
     }
 }
