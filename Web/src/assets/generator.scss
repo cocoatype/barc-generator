@@ -3,6 +3,10 @@
 @use 'scale';
 @use 'type';
 
+input::selection {
+    background: colors.$selectionLight;
+}
+
 div#app {
     background: colors.$white;
     border: 1px solid colors.$cellBorderLight;
