@@ -15,8 +15,6 @@ div#app {
 
     padding: scale.$minor;
 
-    // min-width: 640px;
-
     #input {
         display: flex;
 
@@ -131,13 +129,13 @@ div#app {
             aspect-ratio: 1 / 1;
 
             svg {
-                width: calc(100% - 28px);
-                height: calc(100% - 28px);
-                padding: 14px;
+                width: 86%;
+                height: 86%;
+                padding: 7%;
                 background: colors.$white;
 
                 border: 1px solid colors.$cellBorderLight;
-                border-radius: 14px;
+                border-radius: 7%;
 
                 box-shadow: 0px 2px scale.$minor colors.$cellBorderLight;
 
