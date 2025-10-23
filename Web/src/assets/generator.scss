@@ -3,23 +3,6 @@
 @use 'scale';
 @use 'type';
 
-svg {
-    width: calc(100% - 28px);
-    height: calc(100% - 28px);
-    padding: 14px;
-    background: colors.$white;
-
-    border: 1px solid colors.$cellBorderLight;
-    border-radius: 14px;
-
-    box-shadow: 0px 2px scale.$minor colors.$cellBorderLight;
-
-    @include media.dark {
-        border-color: colors.$cellBorderDark;
-        box-shadow: none;
-    }
-}
-
 div#app {
     background: colors.$white;
     border: 1px solid colors.$cellBorderLight;
@@ -96,35 +79,69 @@ div#app {
             // justify-content: center;
             gap: type.$caption2;
             flex-direction: column;
+
+            .download-button {
+                background: colors.$white;
+                border: 2px solid colors.$cellBorderLight;
+                border-radius: type.$caption2;
+                display: flex;
+                padding: type.$caption2;
+                text-decoration: none;
+
+                .download-button-body {
+                    flex-direction: column;
+                    padding: 0 type.$caption2;
+
+                    .download-button-title {
+                        font-size: type.$caption2;
+                        line-height: 1.4;
+                    }
+
+                    .download-button-format {
+                        font-size: type.$subhead;
+                        line-height: 1;
+                    }
+                }
+
+                .download-icon {
+                    display: flex;
+                    align-items: center;
+                }
+
+                path {
+                    fill: colors.$black;
+                }
+
+                @include media.dark {
+                    background: colors.$black;
+                    border-color: colors.$cellBorderDark;
+                    path {
+                        fill: colors.$white;
+                    }
+                }
+            }
         }
 
         #result-contents {
             flex: 1;
             aspect-ratio: 1 / 1;
-        }
-    }
-}
 
-.download-button {
-    background: colors.$black;
-    border: 2px solid colors.$cellBorderDark;
-    border-radius: type.$caption2;
-    display: flex;
-    padding: type.$caption2;
-    text-decoration: none;
+            svg {
+                width: calc(100% - 28px);
+                height: calc(100% - 28px);
+                padding: 14px;
+                background: colors.$white;
 
-    .download-button-body {
-        flex-direction: column;
-        padding: 0 type.$caption2;
+                border: 1px solid colors.$cellBorderLight;
+                border-radius: 14px;
 
-        .download-button-title {
-            font-size: type.$caption2;
-            line-height: 1.4;
-        }
+                box-shadow: 0px 2px scale.$minor colors.$cellBorderLight;
 
-        .download-button-format {
-            font-size: type.$subhead;
-            line-height: 1;
+                @include media.dark {
+                    border-color: colors.$cellBorderDark;
+                    box-shadow: none;
+                }
+            }
         }
     }
 }
