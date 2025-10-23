@@ -4,8 +4,8 @@
 @use 'type';
 
 svg {
-    width: 200px;
-    height: 200px;
+    width: calc(100% - 28px);
+    height: calc(100% - 28px);
     padding: 14px;
     background: colors.$white;
 
@@ -26,7 +26,6 @@ div#app {
     border-radius: 14px;
     box-shadow: colors.$shadow;
 
-    margin-top: scale.$major;
     padding: scale.$minor;
 
     // min-width: 640px;
@@ -97,6 +96,11 @@ div#app {
             // justify-content: center;
             gap: type.$caption2;
             flex-direction: column;
+        }
+
+        #result-contents {
+            flex: 1;
+            aspect-ratio: 1 / 1;
         }
     }
 }
