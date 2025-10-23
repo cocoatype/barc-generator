@@ -1,6 +1,7 @@
 //  Created by Geoff Pado on 10/16/25.
 //  Copyright © 2025 Cocoatype, LLC. All rights reserved.
 
+import download from '../assets/download.svg'
 import { type FunctionComponent } from 'preact'
 
 import { type BarcodeFormat } from '../barcodes/formats'
@@ -20,7 +21,11 @@ const DownloadButton: FunctionComponent<Props> = (props) => {
       class="download-button"
       href={`${props.exportPath}/${downloadQuery}`}
     >
-      Download { props.exportFormatName }
+      <img src={ download } />
+      <div class="download-button-body">
+        <div class="download-button-title">Download</div>
+        <div class="download-button-format">{ props.exportFormatName }</div>
+       </div>
     </a>
   )
 }

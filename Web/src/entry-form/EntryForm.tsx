@@ -5,9 +5,8 @@ import type { FunctionComponent } from 'preact'
 import { useState } from 'preact/hooks'
 
 import { Communicator } from '../wasm/communicator'
-import EntryTextField from './EntryTextField'
-import EntryFormatPicker from './EntryFormatPicker'
 import { QR, type BarcodeFormat } from '../barcodes/formats'
+import EntryInput from './EntryInput'
 import EntryResults from './EntryResults'
 
 type Props = {
@@ -20,11 +19,9 @@ const EntryForm: FunctionComponent<Props> = ({ communicator }) => {
 
   return (
     <>
-      <EntryTextField
+      <EntryInput
         barcodeInput={ barcodeInput }
         setBarcodeInput={ setBarcodeInput }
-      />
-      <EntryFormatPicker
         barcodeFormat={ barcodeFormat }
         setBarcodeFormat={ setBarcodeFormat }
       />

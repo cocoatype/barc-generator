@@ -5,7 +5,7 @@ import type { FunctionComponent } from "preact"
 
 type Props = {
   barcodeInput: string,
-  setBarcodeInput: (value: string) => void 
+  setBarcodeInput: (value: string) => void
 }
 
 const EntryTextField: FunctionComponent<Props> = ({ barcodeInput, setBarcodeInput }) => {

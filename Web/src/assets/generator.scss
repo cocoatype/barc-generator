@@ -31,43 +31,47 @@ div#app {
 
     // min-width: 640px;
 
-    input {
-        background: colors.$white;
-        padding: 14px 14px;
-        border: none;
-        border-radius: 14px 0px 0px 14px;
-        font-size: type.$footnote;
-        margin: 0px;
-        flex: 1;
-        min-width: 0;
+    #input {
+        display: flex;
 
-        &:focus {
-            outline: none;
+        input {
+            background: colors.$white;
+            padding: 14px 14px;
+            border: none;
+            border-radius: 14px 0px 0px 14px;
+            font-size: type.$footnote;
+            margin: 0px;
+            flex: 1;
+            min-width: 0;
+
+            &:focus {
+                outline: none;
+            }
+
+            @include media.mobile {
+                flex: 0 1 auto;
+                font-size: type.$caption2;
+            }
         }
 
-        @include media.mobile {
-            flex: 0 1 auto;
-            font-size: type.$caption2;
-        }
-    }
+        select {
+            color: colors.$white;
+            background: colors.$black;
+            border: none;
+            border-radius: 0 14px 14px 0;
+            font-size: type.$footnote;
+            font-weight: 800;
+            padding: 14px;
+            appearance: none;
 
-    select {
-        color: colors.$white;
-        background: colors.$black;
-        border: none;
-        border-radius: 0 14px 14px 0;
-        font-size: type.$footnote;
-        font-weight: 800;
-        padding: 14px;
-        appearance: none;
-
-        @include media.mobile {
-            flex: 0 0 auto;
-            font-size: type.$caption2;
-            font-weight: normal;
-            padding: 0px 14px;
-            overflow: hidden;
-            text-overflow: ellipsis;
+            @include media.mobile {
+                flex: 0 0 auto;
+                font-size: type.$caption2;
+                font-weight: normal;
+                padding: 0px 14px;
+                overflow: hidden;
+                text-overflow: ellipsis;
+            }
         }
     }
 
@@ -90,9 +94,33 @@ div#app {
 
         .download-buttons {
             display: flex;
-            justify-content: center;
-            gap: scale.$minor;
+            // justify-content: center;
+            gap: type.$caption2;
             flex-direction: column;
+        }
+    }
+}
+
+.download-button {
+    background: colors.$black;
+    border: 2px solid colors.$cellBorderDark;
+    border-radius: type.$caption2;
+    display: flex;
+    padding: type.$caption2;
+    text-decoration: none;
+
+    .download-button-body {
+        flex-direction: column;
+        padding: 0 type.$caption2;
+
+        .download-button-title {
+            font-size: type.$caption2;
+            line-height: 1.4;
+        }
+
+        .download-button-format {
+            font-size: type.$subhead;
+            line-height: 1;
         }
     }
 }
