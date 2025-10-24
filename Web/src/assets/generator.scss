@@ -33,7 +33,6 @@ div#app {
             }
 
             @include media.mobile {
-                flex: 0 1 auto;
                 font-size: type.$caption2;
             }
         }
