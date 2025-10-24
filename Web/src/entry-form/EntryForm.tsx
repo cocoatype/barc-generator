@@ -27,7 +27,7 @@ const EntryForm: FunctionComponent<Props> = ({ communicator }) => {
       />
       <hr />
       <EntryResults
-        svgContents={ communicator.generateBarcode(barcodeInput, barcodeFormat) }
+        result={ communicator.generateBarcode(barcodeInput, barcodeFormat) }
         barcodeInput={ barcodeInput }
         barcodeFormat={ barcodeFormat }
       />

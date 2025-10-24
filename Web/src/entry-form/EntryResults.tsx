@@ -8,26 +8,36 @@ import PNGDownloadButton from './PNGDownloadButton'
 import SVGDownloadButton from './SVGDownloadButton'
 import SVGComponent from '../SVGComponent'
 
+import unknown from '../assets/unknown.svg?raw'
+
 type Props = {
-  svgContents: string,
+  result: string,
   barcodeInput: string,
   barcodeFormat: BarcodeFormat,
 }
 
-const EntryResults: FunctionComponent<Props> = ({ svgContents, barcodeInput, barcodeFormat }) => {
+const ResultContents: FunctionComponent<{ result: string }> = ({ result }) => {
+  if (result.startsWith("Error")) {
+    return (<SVGComponent contents={ unknown } />)
+  } else {
+    return (<SVGComponent contents={ result } />)
+  }
+}
+
+const EntryResults: FunctionComponent<Props> = ({ result, barcodeInput, barcodeFormat }) => {
   return (
     <div id="result">
       <div id="result-contents">
-        <SVGComponent contents={ svgContents }/>
+        <ResultContents result={ result } />
       </div>
       <div class="download-buttons">
         <SVGDownloadButton
           barcodeInput={ barcodeInput }
-          barcodeFormat= { barcodeFormat }
+          barcodeFormat={ barcodeFormat }
         />
         <PNGDownloadButton
           barcodeInput={ barcodeInput }
-          barcodeFormat= { barcodeFormat }
+          barcodeFormat={ barcodeFormat }
         />
       </div>
     </div>
