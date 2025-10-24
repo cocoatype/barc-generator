@@ -40,11 +40,15 @@ div#app {
         select {
             color: colors.$white;
             background: colors.$black;
+            background-image: url("/dropdown.svg");
+            background-repeat: no-repeat;
+            background-position: calc(100% - 14px) center;
+            background-size: 22px 24px;
             border: none;
             border-radius: 0 14px 14px 0;
             font-size: type.$footnote;
             font-weight: 800;
-            padding: 14px;
+            padding: 14px 50px 14px 14px;
             appearance: none;
 
             @include media.mobile {
