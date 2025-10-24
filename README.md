@@ -13,21 +13,21 @@ Barc Generator is structured as a **modular monorepo** with three distinct layer
 
 ```
 ┌─────────────────────────────────────────┐
-│  🌐 Frontend (Preact + TypeScript)      │
-│  Web interface with WASM integration    │
+│     Frontend (Preact + TypeScript)      │
+│   Web interface with WASM integration   │
 └─────────────────────────────────────────┘
                     │
         ┌───────────┴───────────┐
         │                       │
 ┌───────▼────────┐    ┌────────▼─────────┐
-│  Server        │    │  WebAssembly     │
-│  (Hummingbird) │    │  (Embedded Swift)│
+│     Server     │    │    WebAssembly   │
+│  (Hummingbird) │    │ (Embedded Swift) │
 └───────┬────────┘    └────────┬─────────┘
         │                      │
         └──────────┬───────────┘
                    │
     ┌──────────────▼──────────────┐
-    │  📦 Core Swift Modules      │
+    │    Core Swift Modules       │
     │  Reusable barcode libraries │
     └─────────────────────────────┘
 ```
