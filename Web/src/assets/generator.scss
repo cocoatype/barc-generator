@@ -77,7 +77,6 @@ div#app {
 
         .download-buttons {
             display: flex;
-            // justify-content: center;
             gap: type.$caption2;
             flex-direction: column;
 
@@ -88,6 +87,7 @@ div#app {
                 display: flex;
                 padding: type.$caption2;
                 text-decoration: none;
+                align-items: center;
 
                 .download-button-body {
                     flex-direction: column;
@@ -102,11 +102,6 @@ div#app {
                         font-size: type.$subhead;
                         line-height: 1;
                     }
-                }
-
-                .download-icon {
-                    display: flex;
-                    align-items: center;
                 }
 
                 path {
