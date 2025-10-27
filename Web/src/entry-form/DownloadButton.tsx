@@ -12,6 +12,7 @@ type Props = {
   exportFormatName: string,
   barcodeInput: string,
   barcodeFormat: BarcodeFormat,
+  isDisabled: boolean,
 }
 
 const DownloadButton: FunctionComponent<Props> = (props) => {
@@ -24,6 +25,7 @@ const DownloadButton: FunctionComponent<Props> = (props) => {
     <button
       class="download-button"
       onClick={ downloadAction }
+      disabled={ props.isDisabled }
     >
      <SVGComponent contents={ download } />
       <div class="download-button-body">

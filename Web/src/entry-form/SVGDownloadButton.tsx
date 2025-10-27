@@ -9,15 +9,17 @@ import DownloadButton from './DownloadButton'
 type Props = {
   barcodeInput: string,
   barcodeFormat: BarcodeFormat,
+  isDisabled: boolean,
 }
 
-const SVGDownloadButton: FunctionComponent<Props> = ({ barcodeInput, barcodeFormat }) => {
+const SVGDownloadButton: FunctionComponent<Props> = (props) => {
   return (
     <DownloadButton
       exportPath="/generate-svg"
       exportFormatName="SVG"
-      barcodeInput={ barcodeInput }
-      barcodeFormat={ barcodeFormat }
+      barcodeInput={ props.barcodeInput }
+      barcodeFormat={ props.barcodeFormat }
+      isDisabled={ props.isDisabled }
     />
   )
 }

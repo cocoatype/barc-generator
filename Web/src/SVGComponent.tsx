@@ -5,8 +5,8 @@ import type { FunctionComponent } from "preact";
 
 type Props = {
   contents: string,
-  label: string,
-  isInvalid: boolean,
+  label?: string,
+  isInvalid?: boolean,
 }
 
 const SVGComponent: FunctionComponent<Props> = ({ contents, label, isInvalid }) => {

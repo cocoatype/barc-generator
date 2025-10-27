@@ -16,8 +16,12 @@ type Props = {
   barcodeFormat: BarcodeFormat,
 }
 
+function isError(result: string): boolean {
+  return result.startsWith("Error")
+}
+
 const ResultContents: FunctionComponent<{ result: string }> = ({ result }) => {
-  if (result.startsWith("Error")) {
+  if (isError(result)) {
     return (
       <SVGComponent
         contents={ unknown }
@@ -46,10 +50,12 @@ const EntryResults: FunctionComponent<Props> = ({ result, barcodeInput, barcodeF
         <SVGDownloadButton
           barcodeInput={ barcodeInput }
           barcodeFormat={ barcodeFormat }
+          isDisabled={ isError(result) }
         />
         <PNGDownloadButton
           barcodeInput={ barcodeInput }
           barcodeFormat={ barcodeFormat }
+          isDisabled={ isError(result) }
         />
       </div>
     </div>
