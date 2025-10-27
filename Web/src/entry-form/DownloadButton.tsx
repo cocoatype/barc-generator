@@ -15,19 +15,22 @@ type Props = {
 }
 
 const DownloadButton: FunctionComponent<Props> = (props) => {
-  const downloadQuery = `?input=${encodeURIComponent(props.barcodeInput)}&format=${encodeURIComponent(props.barcodeFormat.id)}`
+  const downloadAction = () => {
+    const downloadQuery = `?input=${encodeURIComponent(props.barcodeInput)}&format=${encodeURIComponent(props.barcodeFormat.id)}`
+    location.href=`${props.exportPath}/${downloadQuery}`
+  }
 
   return (
-    <a
+    <button
       class="download-button"
-      href={`${props.exportPath}/${downloadQuery}`}
+      onClick={ downloadAction }
     >
      <SVGComponent contents={ download } />
       <div class="download-button-body">
         <div class="download-button-title">Download</div>
         <div class="download-button-format">{ props.exportFormatName }</div>
        </div>
-    </a>
+    </button>
   )
 }
 

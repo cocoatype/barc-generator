@@ -92,6 +92,8 @@ section#app {
                 padding: type.$caption2;
                 text-decoration: none;
                 align-items: center;
+                color: colors.$black;
+                text-align: start;
 
                 .download-button-body {
                     flex-direction: column;
@@ -115,6 +117,8 @@ section#app {
                 @include media.dark {
                     background: colors.$black;
                     border-color: colors.$cellBorderDark;
+                    color: colors.$white;
+
                     path {
                         fill: colors.$white;
                     }
