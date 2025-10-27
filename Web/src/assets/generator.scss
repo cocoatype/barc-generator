@@ -94,6 +94,7 @@ section#app {
                 align-items: center;
                 color: colors.$black;
                 text-align: start;
+                cursor: pointer;
 
                 &[disabled] {
                     opacity: 66%;
