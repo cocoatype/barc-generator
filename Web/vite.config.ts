@@ -12,4 +12,9 @@ export default defineConfig(({ mode }) => ({
     },
   },
   plugins: [preact()],
+  server: {
+    allowedHosts: mode === 'development'
+        ? true
+        : undefined
+  },
 }))
