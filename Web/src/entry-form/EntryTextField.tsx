@@ -12,6 +12,8 @@ const EntryTextField: FunctionComponent<Props> = ({ barcodeInput, setBarcodeInpu
   return (
     <input
       id="content"
+      placeholder="Barcode Content"
+      aria-label="Barcode Value"
       value={ barcodeInput }
       onInput={ event => setBarcodeInput(event.currentTarget.value) }
     />
