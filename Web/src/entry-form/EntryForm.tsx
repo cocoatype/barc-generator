@@ -25,7 +25,7 @@ const EntryForm: FunctionComponent<Props> = ({ communicator }) => {
         barcodeFormat={ barcodeFormat }
         setBarcodeFormat={ setBarcodeFormat }
       />
-      <hr />
+      <hr aria-hidden="true" />
       <EntryResults
         result={ communicator.generateBarcode(barcodeInput, barcodeFormat) }
         barcodeInput={ barcodeInput }
