@@ -18,9 +18,21 @@ type Props = {
 
 const ResultContents: FunctionComponent<{ result: string }> = ({ result }) => {
   if (result.startsWith("Error")) {
-    return (<SVGComponent contents={ unknown } />)
+    return (
+      <SVGComponent
+        contents={ unknown }
+        label={ "Invalid Barcode" }
+        isInvalid={ true }
+      />
+    )
   } else {
-    return (<SVGComponent contents={ result } />)
+    return (
+      <SVGComponent
+        contents={ result }
+        label={ "Barcode" }
+        isInvalid={ false }
+      />
+    )
   }
 }
 

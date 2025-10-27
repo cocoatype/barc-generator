@@ -29,7 +29,9 @@ const EntryFormatPicker: FunctionComponent<Props> = ({ barcodeFormat, setBarcode
     <select
       id="format"
       value={ barcodeFormat.id }
-      onInput={ event => updateBarcodeFormat(event.currentTarget.value) }>
+      onInput={ event => updateBarcodeFormat(event.currentTarget.value) }
+      aria-label={ "Barcode Format" }
+    >
       { allOptions }
     </select>
   )

@@ -3,7 +3,13 @@
 
 import type { FunctionComponent } from "preact";
 
-const SVGComponent: FunctionComponent<{ contents: string }> = ({ contents }) => {
+type Props = {
+  contents: string,
+  label: string,
+  isInvalid: boolean,
+}
+
+const SVGComponent: FunctionComponent<Props> = ({ contents, label, isInvalid }) => {
   // Create a temporary div to parse the SVG string
   const parser = new DOMParser();
   const doc = parser.parseFromString(contents, "image/svg+xml");
@@ -17,7 +23,12 @@ const SVGComponent: FunctionComponent<{ contents: string }> = ({ contents }) => 
 
   // Return the SVG with its inner content
   return (
-    <svg {...props} dangerouslySetInnerHTML={{ __html: svgElement.innerHTML }} />
+    <svg {...props} 
+      role="img"
+      aria-label={ label }
+      aria-invalid={ isInvalid ? "true" : "false" }
+      dangerouslySetInnerHTML={{ __html: svgElement.innerHTML }} 
+    />
   );
 }
 
