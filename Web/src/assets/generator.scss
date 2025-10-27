@@ -95,6 +95,10 @@ section#app {
                 color: colors.$black;
                 text-align: start;
 
+                &[disabled] {
+                    opacity: 66%;
+                }
+
                 .download-button-body {
                     flex-direction: column;
                     padding: 0 type.$caption2;
