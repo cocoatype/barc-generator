@@ -5,11 +5,13 @@
 [![License](https://img.shields.io/badge/License-AGPL--3.0--or--later-green.svg)](LICENSE)
 [![Docker](https://img.shields.io/badge/Docker-Multi--stage-2496ED.svg)](Dockerfile)
 
-A modern barcode generator built with Swift, featuring both server-side rendering and WebAssembly-powered client-side generation. This repository is designed for developers interested in understanding how to build a full-stack barcode generation system with Swift.
+A quick barcode generation tool built with Swift, for the web on both server and client.
+
+Check out the live version at https://generator.getbarc.app/
 
 ## 🏗️ Architecture
 
-Barc Generator is structured as a **modular monorepo** with three distinct layers:
+Barc Generator is a **modular monorepo** with four separate pieces:
 
 ```
 ┌─────────────────────────────────────────┐
@@ -17,14 +19,14 @@ Barc Generator is structured as a **modular monorepo** with three distinct layer
 │   Web interface with WASM integration   │
 └─────────────────────────────────────────┘
                     │
-        ┌───────────┴───────────┐
-        │                       │
-┌───────▼────────┐    ┌────────▼─────────┐
-│     Server     │    │    WebAssembly   │
-│  (Hummingbird) │    │ (Embedded Swift) │
-└───────┬────────┘    └────────┬─────────┘
-        │                      │
-        └──────────┬───────────┘
+          ┌─────────┴──────────┐
+          │                    │
+   ┌──────▼──────┐    ┌────────▼──────┐
+   │ WebAssembly │    │    Server     │
+   │ (SwiftWasm) │    │ (Hummingbird) │
+   └──────┬──────┘    └────────┬──────┘
+          │                    │
+          └────────┬───────────┘
                    │
     ┌──────────────▼──────────────┐
     │    Core Swift Modules       │
@@ -32,72 +34,36 @@ Barc Generator is structured as a **modular monorepo** with three distinct layer
     └─────────────────────────────┘
 ```
 
-## 📁 Codebase Structure
+### 📁 Framework Modules
 
-### `/Modules` - Core Libraries
+This is a set of Swift frameworks, largely taken directly from the [Barc iOS app](https://github.com/cocoatype/Barc/tree/1f556ada020c330823bfdfe3ffd4ff11eedd4375/Modules) and built to compile on Swift for Linux and Swift Embedded (for SwiftWasm).
 
-The heart of the project: modular, reusable Swift libraries that handle barcode generation:
+- **`Barcodes`**: Standard barcode models, defining supported formats
+- **`BarcodeEncoding`**: Encodes barcode values into a representation suitable for rendering
+- **`BarcodeImageRendering`**: Renders encoded barcodes to SVG and PNG formats
+- **`BarcodeFormats`**: Helper models for communicating between SwiftWasm and server-side Swift
+- **`Geometry`** and **`Base64`**: Replacement libraries for functionality missing in Embedded Swift
 
-- **`Barcodes`** - Core barcode value types and format definitions
-  - Supports: Code 128, Code 39, Codabar, EAN-13, ITF, PDF417, QR codes
-  - Handles payload parsing and validation for each format
-- **`BarcodeEncoding`** - Converts barcode values into renderable representations
-  - Format-specific encoders for each barcode type
-  - Integrates with QR code generation library
-- **`BarcodeImageRendering`** - Renders barcodes to SVG and PNG formats
-  - SVG generation for vector output
-  - PNG conversion using rsvg-convert
-- **`BarcodeFormats`** - Format mapping and identification utilities
-- **`Geometry`** - Geometric primitives for layout and rendering
-- **`Base64`** - Base64 encoding utilities
+### 🕸️ WebAssembly
 
-Each module follows a clean architecture with clear separation of concerns, making them independently testable and reusable.
+A WASM bundle for running Swift code in the browser. It provides a small shim between user input and the framework modules. WASM code doesn't naturally have ways to send data like strings between JavaScript and non-JavaScript code (like our Swift code), so this project handles that conversion.
 
-### `/Products` - Executable Targets
+### ⚙️ Server
 
-Two distinct products built on the same core modules:
+A server-side Swift application built with the [Hummingbird](https://github.com/hummingbird-project/hummingbird) framework. It's responsible for hosting the frontend, as well as producing exported SVG and PNG files for download.
 
-#### **Server** (`/Products/Server`)
-A production-ready HTTP server built with [Hummingbird](https://github.com/hummingbird-project/hummingbird):
-- REST API for barcode generation
-- SVG and PNG output support
-- Designed for containerized deployment
+### 🪟 Frontend
 
-#### **WebAssembly** (`/Products/WebAssembly`)
-Client-side barcode generation compiled to WebAssembly:
-- Built with Swift's Embedded mode for minimal binary size
-- Optimized with Binaryen's `wasm-opt`
-- Enables offline barcode generation in the browser
+The SwiftWasm code is only used to calculate and render the barcode displayed to the user. All of the rest of the user-facing UI is done in this project, built with [Preact](https://preactjs.com/) and [Vite](https://vite.dev/).
 
-### `/Web` - Frontend Application
+## 📦 Hosting
 
-A lightweight Preact application that provides the user interface:
-- Built with Vite for fast development and optimized production builds
-- TypeScript for type safety
-- Communicates with WebAssembly module for client-side generation
-- SCSS for styling
+This project is built and hosted as a [Docker image](https://github.com/cocoatype/barc-generator/pkgs/container/barc-generator). Building is done in multiple stages:
 
-## 🛠️ Tech Stack
-
-### Backend
-- **Swift 6.2** - Modern Swift with strict concurrency checking
-- **Swift Package Manager** - Dependency management and build system
-- **Hummingbird 2.0** - Lightweight HTTP server framework
-- **Swift Embedded** - WebAssembly compilation target
-
-### Frontend
-- **Preact** - Lightweight React alternative (3KB)
-- **TypeScript** - Type-safe JavaScript
-- **Vite** - Fast build tool and dev server
-- **SCSS** - Enhanced CSS with variables and nesting
-
-### DevOps
-- **Docker** - Multi-stage builds for optimized deployment
-  - Stage 1: Build Swift server with static linking
-  - Stage 2: Build WebAssembly module with optimization
-  - Stage 3: Build frontend with bundled WASM
-  - Final: Minimal runtime image with all artifacts
-- **Binaryen** - WebAssembly optimization toolkit
+- **`build-backend`**: Builds the Hummingbird server
+- **`build-wasm`**: Builds the WASM bundle and runs the [Binaryen](https://github.com/WebAssembly/binaryen) optimizer to optimize bundle size
+- **`build-frontend`**: Builds the Vite project, including the output of `build-wasm`
+- **Final**: Creates a minimal runtime image for the server with necessary dependencies
 
 ## 📄 License
 
