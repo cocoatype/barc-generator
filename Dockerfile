@@ -114,6 +114,12 @@ COPY --from=build-wasm --chown=hummingbird:hummingbird /staging/WebAssembly.wasm
 RUN pnpm install --frozen-lockfile
 RUN pnpm run build
 
+# Inject TelemetryDeck script if APP_ID is provided at build time
+ARG TELEMETRYDECK_APP_ID
+RUN if [ -n "$TELEMETRYDECK_APP_ID" ]; then \
+      sed -i "s|<!-- TELEMETRYDECK_PLACEHOLDER -->|<script src=\"https://cdn.telemetrydeck.com/websdk/telemetrydeck.min.js\" data-app-id=\"$TELEMETRYDECK_APP_ID\"></script>|g" /app/dist/index.html; \
+    fi
+
 # ================================
 # Run image
 # ================================
